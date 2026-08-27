@@ -44,10 +44,33 @@ switchTres, switchCuatro, switchDistDos = map(int, newerTestString)
 
 newerTestString.append("1000")
 newestTestString = " ".join(newerTestString)
-print(newestTestString)
-print(type(newestTestString))
+
+# print(newestTestString)
+# print(type(newestTestString))
 
 holderList = newestTestString.split()
 holderList.extend(["10000", "100000"])
 newesterTestString = " ".join(holderList)
-print(newesterTestString)
+
+# print(newesterTestString)
+
+# partsOfDict = newesterTestString.split()
+# newDict = {}
+# newDict[partsOfDict[0]] = partsOfDict[1]
+# newDict[partsOfDict[2]] = partsOfDict[3]
+# newDict[partsOfDict[4]] = partsOfDict[5]
+# print(newDict)
+
+newerDict = list(map(int, newesterTestString.split()))
+
+# print(newerDict)
+
+# Try writing a script that opens config.txt, reads each line, 
+# and builds the nested graph dictionary. When you're done, 
+# print(graph[0]) should show {1: 100, 3: 200, 5: 80} — switch 0's three neighbors and their distances.
+
+configFile = open("config.txt")
+fileLineItem = configFile.readlines()
+configFile.close()
+
+print(fileLineItem)
