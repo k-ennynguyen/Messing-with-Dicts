@@ -69,8 +69,37 @@ newerDict = list(map(int, newesterTestString.split()))
 # and builds the nested graph dictionary. When you're done, 
 # print(graph[0]) should show {1: 100, 3: 200, 5: 80} — switch 0's three neighbors and their distances.
 
-configFile = open("config.txt")
+configFile = open(".vscode/config.txt")
 fileLineItem = configFile.readlines()
 configFile.close()
 
-print(fileLineItem)
+# print(fileLineItem)
+
+# fileLineItem1 = fileLineItem[0].strip()
+
+# print(fileLineItem1)
+# Sorry, I can't joke anymore. I have to lock in because the stupid variable names are starting to confuse me.
+
+graph = {}
+
+numNodes = int(fileLineItem[0].strip())
+print(numNodes)
+
+for line in fileLineItem[1:]:
+    lineNum = list(map(int, line.strip().split())) # map() creates lazy iterators, so you have to use list() to put it back into lists
+    switch = lineNum[0]
+    neighbor = lineNum[1]
+    distance = lineNum[2]
+
+    if switch not in graph:
+        graph[switch] = {}
+    graph[switch][neighbor] = distance # Basically graph[elm0][elm1] which is elm2, VERY IMPORTANT THAT INDENT IS NOT INSIDE THE IF
+
+# print(graph) # hashtag Dicts, switch should list neighbor as such, since the links are bidirectional.
+
+    if neighbor not in graph:
+        graph[neighbor] = {}
+    graph[neighbor][switch] = distance
+
+print(graph[5]) # graph[n] where n is the literal switch/case you are looking for, not element/index, congrats this is a completed config file parser.
+
